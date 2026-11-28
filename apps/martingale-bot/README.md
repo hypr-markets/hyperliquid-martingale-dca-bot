@@ -1,8 +1,31 @@
-# Hypr Martingale Bot
+<!-- hypr:header -->
+<p align="center">
+  <a href="https://hypr.markets?utm_source=github&utm_medium=martingale-bot&utm_campaign=readme&utm_content=logo"><img src="docs/hypr-markets-logo.png" alt="Hypr Markets" width="72" height="72"></a>
+</p>
 
-A free desktop app for Mac, Windows and Linux that runs DCA / martingale cycles with safety orders on any
-[Hyperliquid](https://hyperliquid.xyz) perp or spot market. It works like the "safety orders" bots you may know from
-other platforms, but runs on your own computer and trades your own Hyperliquid account.
+<h1 align="center">Hyperliquid Martingale & DCA Bot</h1>
+
+<p align="center"><b>Safety orders, a take-profit that follows the average, and a stop-loss.</b><br>Free and open source, for Mac, Windows and Linux. Made by <a href="https://hypr.markets?utm_source=github&utm_medium=martingale-bot&utm_campaign=readme&utm_content=byline">Hypr Markets</a>.</p>
+
+<p align="center">
+  <a href="https://github.com/hypr-markets/hyperliquid-martingale-dca-bot/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/hypr-markets/hyperliquid-martingale-dca-bot?label=release&color=9ABFBB"></a>
+  <a href="https://github.com/hypr-markets/hyperliquid-martingale-dca-bot/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/hypr-markets/hyperliquid-martingale-dca-bot/total?color=8FB3D4"></a>
+  <img alt="Platforms" src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-30343C">
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-30343C"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/hypr-markets/hyperliquid-martingale-dca-bot/releases/latest/download/Hypr-Martingale-Bot-mac.dmg"><b>Download for Mac</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/hypr-markets/hyperliquid-martingale-dca-bot/releases/latest/download/Hypr-Martingale-Bot-windows-setup.exe"><b>Download for Windows</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/hypr-markets/hyperliquid-martingale-dca-bot/releases/latest/download/Hypr-Martingale-Bot-linux.AppImage">Linux</a> &nbsp;·&nbsp;
+  <a href="https://app.hypr.markets/tools/hyperliquid-martingale-bot?utm_source=github&utm_medium=martingale-bot&utm_campaign=readme&utm_content=title">Website</a>
+</p>
+
+<p align="center"><img src="docs/screenshot-dashboard.png" alt="Hyperliquid Martingale & DCA Bot dashboard running in practice mode" width="900"></p>
+<!-- /hypr:header -->
+
+
+
 
 > **Read the risks section before you use it.** Martingale adds to a losing position. A long trend against you can
 > lose most of the money you give the bot, and on leverage the position can be liquidated.
@@ -36,9 +59,9 @@ dashboard shows both numbers, the full ladder and the money in use at every mome
 
 | System  | File |
 | ------- | ---- |
-| Mac     | [Hypr-Martingale-Bot-mac.dmg](https://github.com/hypr-markets/hypr-martingale-bot/releases/latest/download/Hypr-Martingale-Bot-mac.dmg) |
-| Windows | [Hypr-Martingale-Bot-windows-setup.exe](https://github.com/hypr-markets/hypr-martingale-bot/releases/latest/download/Hypr-Martingale-Bot-windows-setup.exe) |
-| Linux   | [Hypr-Martingale-Bot-linux.AppImage](https://github.com/hypr-markets/hypr-martingale-bot/releases/latest/download/Hypr-Martingale-Bot-linux.AppImage) |
+| Mac     | [Hypr-Martingale-Bot-mac.dmg](https://github.com/hypr-markets/hyperliquid-martingale-dca-bot/releases/latest/download/Hypr-Martingale-Bot-mac.dmg) |
+| Windows | [Hypr-Martingale-Bot-windows-setup.exe](https://github.com/hypr-markets/hyperliquid-martingale-dca-bot/releases/latest/download/Hypr-Martingale-Bot-windows-setup.exe) |
+| Linux   | [Hypr-Martingale-Bot-linux.AppImage](https://github.com/hypr-markets/hyperliquid-martingale-dca-bot/releases/latest/download/Hypr-Martingale-Bot-linux.AppImage) |
 
 The builds are not code-signed yet. On Windows, if SmartScreen warns you, choose **More info**, then **Run anyway**.
 On a Mac, open the app once, choose **Done** when macOS says it cannot verify it, then go to **System Settings >
@@ -47,7 +70,7 @@ Privacy & Security** and choose **Open Anyway**.
 ## Practice mode
 
 The app opens in practice mode: live Hyperliquid prices, pretend money, nothing is sent to the exchange. Practice
-fills include the trading fees and the builder fee, so you can watch whole cycles (and a stop-loss) before you risk
+fills include trading fees, so you can watch whole cycles (and a stop-loss) before you risk
 anything. Practice fills are simpler than the real order book (no partial fills, no liquidation), so live results will
 differ.
 
@@ -55,19 +78,12 @@ differ.
 
 1. Switch to **Live** and press **Connect**. The app creates a local trading key on your computer. It is stored
    encrypted and **cannot withdraw funds**: Hyperliquid only lets it place and cancel orders.
-2. Approve that key and the builder fee on <https://app.hypr.markets/tools/connect> with the wallet that holds your
+2. Approve that key on <https://app.hypr.markets/tools/connect> with the wallet that holds your
    Hyperliquid account.
 3. Choose your settings and press **Start**.
 
 Keep enough USDC in the account for the whole ladder: resting safety orders need the money set aside from the start.
 On perps, do not hold another position in the same market: the bot refuses to start if you do.
-
-## Fee
-
-The app is free. Every live order includes the Hypr Markets builder fee of **0.05%** of the order value, paid to
-builder address `0xeA6Ffd17204a06133a91482B15A185CfAD5E743a`. This is on top of Hyperliquid's own trading fees. You
-approve it once on the connect page and can revoke it on Hyperliquid at any time. Practice mode charges it in
-pretend money so the numbers match.
 
 ## Risks
 
@@ -93,6 +109,23 @@ npx electron apps/martingale-bot
 ```
 
 Run the tests with `npx vitest run apps/martingale-bot`.
+
+<!-- hypr:more -->
+## Screenshots
+
+<p align="center"><img src="docs/screenshot-welcome.png" alt="Welcome screen: practice mode or connect your Hyperliquid account" width="900"></p>
+
+## More free Hyperliquid tools by Hypr Markets
+
+- [Hyperliquid Grid Bot](https://github.com/hypr-markets/hyperliquid-grid-bot): free grid trading bot for Hyperliquid perps and spot.
+- [Hyperliquid Copy Trading Bot](https://github.com/hypr-markets/hyperliquid-copy-trading-bot): copy any Hyperliquid wallet or vault automatically.
+- [Hyperliquid Trading Bot](https://github.com/hypr-markets/hyperliquid-trading-bot): EMA cross, RSI, breakout and DCA strategies with stop-loss and take-profit.
+- [Hyperliquid Portfolio Rebalancer](https://github.com/hypr-markets/hyperliquid-portfolio-rebalancer): hold a target crypto mix and rebalance automatically.
+- [Hyperliquid Funding Rate Arbitrage Bot](https://github.com/hypr-markets/hyperliquid-funding-rate-arbitrage-bot): delta-neutral spot long + perp short that collects funding.
+- [Hyperliquid Telegram & Discord Signal Bot](https://github.com/hypr-markets/hyperliquid-telegram-discord-signal-bot): auto-trade Telegram and Discord signals on Hyperliquid.
+
+All apps, guides and calculators: [hypr.markets](https://hypr.markets?utm_source=github&utm_medium=martingale-bot&utm_campaign=readme&utm_content=more) · [Free Hyperliquid tools](https://app.hypr.markets/downloads?utm_source=github&utm_medium=martingale-bot&utm_campaign=readme&utm_content=more) · [Hyperliquid calculators](https://app.hypr.markets/tools?utm_source=github&utm_medium=martingale-bot&utm_campaign=readme&utm_content=more)
+<!-- /hypr:more -->
 
 ## License
 

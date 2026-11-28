@@ -1,7 +1,7 @@
 {
-  "name": "hypr-martingale-bot",
+  "name": "hyperliquid-martingale-dca-bot",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Free Hyperliquid DCA / martingale bot with safety orders for Mac and Windows by Hypr Markets",
   "license": "MIT",
   "type": "module",

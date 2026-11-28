@@ -37,8 +37,8 @@ export const martingaleApp: AppDefinition<MartingaleConfig> = {
     { key: "takeProfitPct", label: "Take profit", type: "number", unit: "%", min: 0.2, max: 50, step: 0.1, group: "Exit", help: "Past the average entry. Closes the whole position." },
     { key: "stopLossPct", label: "Stop-loss", type: "number", unit: "%", min: 0, max: 50, step: 0.5, group: "Exit", help: "Past the last safety order, kept on Hyperliquid. 0 = off (not recommended)." },
     { key: "repeat", label: "Repeat cycles", type: "toggle", group: "Cycles", help: "Start a new cycle after each take profit." },
-    { key: "cooldownSec", label: "Pause between cycles", type: "number", unit: "s", min: 0, step: 10, group: "Cycles", showIf: { key: "repeat", equals: true } },
-    { key: "maxCycles", label: "Max cycles", type: "number", min: 0, step: 1, group: "Cycles", showIf: { key: "repeat", equals: true }, help: "0 = no limit." },
+    { key: "cooldownSec", label: "Pause between cycles", type: "number", unit: "seconds", min: 0, step: 10, group: "Cycles", showIf: { key: "repeat", equals: true } },
+    { key: "maxCycles", label: "Stop after this many cycles", type: "number", min: 0, step: 1, group: "Cycles", showIf: { key: "repeat", equals: true }, help: "0 = no limit." },
   ],
   defaults: {
     coin: "ETH",
