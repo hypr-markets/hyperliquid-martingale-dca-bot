@@ -1,0 +1,37 @@
+{
+  "name": "hypr-martingale-bot",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Free Hyperliquid DCA / martingale bot with safety orders for Mac and Windows by Hypr Markets",
+  "license": "MIT",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/martingale-bot"
+  ],
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "build": "node scripts/build-app.mjs martingale-bot --renderer",
+    "start": "node scripts/build-app.mjs martingale-bot --renderer && electron apps/martingale-bot",
+    "package": "node scripts/build-app.mjs martingale-bot --renderer --package"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "@types/node": "^22.20.7",
+    "@types/react": "^19.1.13",
+    "@types/react-dom": "^19.1.9",
+    "@vitejs/plugin-react": "^4.7.0",
+    "electron": "^38.2.2",
+    "electron-builder": "^26.0.12",
+    "esbuild": "^0.25.10",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "typescript": "^5.9.3",
+    "vite": "^6.3.6",
+    "vitest": "^3.2.4"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

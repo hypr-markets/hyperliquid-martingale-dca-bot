@@ -1,0 +1,70 @@
+{
+  "name": "hypr-martingale-bot",
+  "productName": "Hypr Martingale Bot",
+  "version": "0.1.0",
+  "description": "Free Hyperliquid DCA / martingale bot with safety orders for Mac and Windows by Hypr Markets",
+  "author": "Hypr Markets",
+  "license": "MIT",
+  "private": true,
+  "main": "dist/main.cjs",
+  "repository": "hypr-markets/hypr-martingale-bot",
+  "homepage": "https://app.hypr.markets/tools/hyperliquid-martingale-bot",
+  "build": {
+    "appId": "markets.hypr.martingale-bot",
+    "productName": "Hypr Martingale Bot",
+    "electronVersion": "38.2.2",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "package.json"
+    ],
+    "artifactName": "Hypr-Martingale-Bot-${os}-${arch}.${ext}",
+    "mac": {
+      "category": "public.app-category.finance",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
+      "identity": null
+    },
+    "dmg": {
+      "artifactName": "Hypr-Martingale-Bot-mac.${ext}"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "artifactName": "Hypr-Martingale-Bot-windows-setup.${ext}",
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Finance",
+      "artifactName": "Hypr-Martingale-Bot-linux.${ext}"
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "hypr-markets",
+      "repo": "hypr-martingale-bot",
+      "releaseType": "release"
+    }
+  }
+}
